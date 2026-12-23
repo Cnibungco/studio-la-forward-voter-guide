@@ -25,6 +25,11 @@ export const siteSettings = defineType({
   liveEdit: true,
   fieldsets: [
     {
+      name: 'visibility',
+      title: 'Guide on or off',
+      options: {collapsible: true, collapsed: false},
+    },
+    {
       name: 'search',
       title: 'Search results',
       description:
@@ -67,6 +72,15 @@ export const siteSettings = defineType({
     },
   ],
   fields: [
+    defineField({
+      name: 'guideVisible',
+      title: 'Show the voter guide',
+      type: 'boolean',
+      fieldset: 'visibility',
+      initialValue: true,
+      description:
+        'Turn off between elections. Every guide page then sends visitors to a short homepage with voting resources. Nothing is deleted, and turning this back on restores the guide. Changes go live within a few seconds.',
+    }),
     defineField({
       name: 'seoTitle',
       title: 'SEO title',
@@ -221,8 +235,12 @@ export const siteSettings = defineType({
     }),
   ],
   preview: {
-    prepare() {
-      return {title: 'Site Settings'}
+    select: {guideVisible: 'guideVisible'},
+    prepare({guideVisible}) {
+      return {
+        title: 'Site Settings',
+        subtitle: guideVisible === false ? 'Voter guide is hidden' : undefined,
+      }
     },
   },
 })
